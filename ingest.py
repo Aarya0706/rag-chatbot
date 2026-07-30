@@ -70,7 +70,7 @@ def embed_and_store(chunks):
         sys.exit(1)
 
     embeddings = GoogleGenerativeAIEmbeddings(
-        model="models/text-embedding-004",
+        model="models/gemini-embedding-001",
         google_api_key=os.environ["GEMINI_API_KEY"],
     )
 
