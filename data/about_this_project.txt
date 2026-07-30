@@ -1,0 +1,22 @@
+Document Q&A Assistant — Project Overview
+
+This is a Retrieval-Augmented Generation (RAG) chatbot built by Aarya Shirsath,
+a final-year B.Tech CSE Core student at VIT Bhopal.
+
+How it works:
+1. Documents (PDFs, .txt, .md files) are placed in the data/ folder.
+2. ingest.py splits each document into overlapping chunks (1200 characters,
+   200 character overlap) using a recursive character text splitter.
+3. Each chunk is embedded using Google's Gemini text-embedding-004 model and
+   stored in a local ChromaDB vector database.
+4. When a user asks a question, the app embeds the question, retrieves the
+   top 5 most similar chunks from ChromaDB, and passes them as context to
+   Gemini 1.5 Flash.
+5. Gemini is instructed to answer strictly from the provided context and to
+   say when it does not have enough information, rather than guessing.
+6. The Streamlit interface displays the answer along with the source
+   document, page number, and similarity score for every chunk used.
+
+This design keeps answers grounded in the actual document collection instead
+of the model's general knowledge, which reduces hallucination and makes the
+chatbot's reasoning auditable.
