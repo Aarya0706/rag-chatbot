@@ -42,7 +42,7 @@ def load_vectorstore():
         st.stop()
 
     embeddings = GoogleGenerativeAIEmbeddings(
-        model="models/text-embedding-004",
+        model="models/gemini-embedding-001",
         google_api_key=os.environ["GEMINI_API_KEY"],
     )
     if not os.path.exists(PERSIST_DIR):
